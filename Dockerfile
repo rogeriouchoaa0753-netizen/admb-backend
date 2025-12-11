@@ -14,6 +14,9 @@ COPY gradle.properties .
 # Copiar código fonte
 COPY src src
 
+# Dar permissão de execução ao gradlew
+RUN chmod +x gradlew
+
 # Construir o projeto (cria o shadow JAR)
 RUN ./gradlew shadowJar --no-daemon -x test
 
