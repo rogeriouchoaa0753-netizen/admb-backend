@@ -2,7 +2,6 @@ plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.ktor)
     kotlin("plugin.serialization") version "2.2.21"
-    id("com.github.johnrengelman.shadow") version "8.1.1"
 }
 
 group = "admb"
@@ -29,11 +28,10 @@ dependencies {
     testImplementation(libs.kotlin.test.junit)
 }
 
-// Configurar Shadow JAR para criar JAR executável com todas as dependências
-tasks.shadowJar {
+// Configurar JAR para incluir todas as dependências
+tasks.jar {
     archiveBaseName.set("backend")
     archiveVersion.set("")
-    archiveClassifier.set("")
     
     manifest {
         attributes(
@@ -42,9 +40,8 @@ tasks.shadowJar {
             )
         )
     }
-}
-
-// Fazer o build criar o shadowJar por padrão
-tasks.build {
-    dependsOn(tasks.shadowJar)
+    
+    // Incluir todas as dependências no JAR
+    from(configurations.runtimeClasspath.get().map { if (it.isDirectory) it else zipTree(it) })
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }

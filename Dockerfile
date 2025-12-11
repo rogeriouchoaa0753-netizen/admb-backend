@@ -17,8 +17,8 @@ COPY src src
 # Dar permissão de execução ao gradlew
 RUN chmod +x gradlew
 
-# Construir o projeto (cria o shadow JAR)
-RUN ./gradlew shadowJar --no-daemon -x test
+# Construir o projeto (cria o JAR com todas as dependências)
+RUN ./gradlew build --no-daemon -x test
 
 # Imagem final mais leve
 FROM eclipse-temurin:21-jre-alpine
