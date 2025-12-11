@@ -1,0 +1,38 @@
+# Gradle
+build/
+.gradle/
+gradle-app.setting
+!gradle-wrapper.jar
+!gradle-wrapper.properties
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local
+local.properties
+gradlew.bat
+
+# Build outputs
+*.jar
+!gradle-wrapper.jar
+*.war
+*.ear
+*.class
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
